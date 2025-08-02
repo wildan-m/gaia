@@ -118,7 +118,7 @@ export default function SignupScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardView}
       >
-        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
+        <ScrollView style={styles.scrollView} contentContainerStyle={[styles.scrollContent]}>
           {/* Header with Logo */}
           <View style={styles.header}>
             <View style={styles.logoContainer}>
@@ -246,12 +246,13 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 24,
-    paddingVertical: 20,
+    paddingTop: 10,
+    paddingBottom: 20,
   },
   header: {
     alignItems: 'center',
-    marginBottom: 40,
-    marginTop: 20,
+    marginBottom: 120, // Increased vertical gap between header and title
+    marginTop: 50, // More space from top to position logo properly
   },
   logoContainer: {
     flexDirection: 'row',
@@ -269,6 +270,7 @@ const styles = StyleSheet.create({
     color: '#1e293b', // slate-800
     textAlign: 'center',
     marginBottom: 32,
+    marginTop: -30, // Adjust for taller background
   },
   inputContainer: {
     marginBottom: 16,
