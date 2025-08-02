@@ -14,6 +14,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
+import Logo from '../components/Logo';
+import BackgroundShape from '../components/BackgroundShape';
 
 interface PasswordRequirement {
   id: string;
@@ -73,6 +75,7 @@ export default function SignupScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
+      <BackgroundShape />
       <KeyboardAvoidingView 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardView}
@@ -81,9 +84,7 @@ export default function SignupScreen() {
           {/* Header with Logo */}
           <View style={styles.header}>
             <View style={styles.logoContainer}>
-              <View style={styles.logoIcon}>
-                <Text style={styles.logoText}>G</Text>
-              </View>
+              <Logo width={64} height={64} />
               <Text style={styles.logoTitle}>Gaia</Text>
             </View>
           </View>
@@ -212,20 +213,7 @@ const styles = StyleSheet.create({
   logoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  logoIcon: {
-    width: 64,
-    height: 64,
-    backgroundColor: '#FEF3C7', // amber-100
-    borderRadius: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 16,
-  },
-  logoText: {
-    color: '#92400E', // yellow-800
-    fontSize: 24,
-    fontWeight: 'bold',
+    gap: 16,
   },
   logoTitle: {
     color: '#404040', // neutral-700
