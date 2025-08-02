@@ -5,7 +5,6 @@ import {
   TextInput,
   TouchableOpacity,
   SafeAreaView,
-  StyleSheet,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -130,27 +129,27 @@ export default function SignupScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView className="flex-1 bg-white">
       <StatusBar style="dark" />
       <BackgroundShape />
       <KeyboardAvoidingView 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.keyboardView}
+        className="flex-1"
       >
-        <ScrollView style={styles.scrollView} contentContainerStyle={[styles.scrollContent]}>
+        <ScrollView className="flex-1" contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 10, paddingBottom: 20 }}>
           {/* Header with Logo */}
-          <View style={styles.header}>
-            <View style={styles.logoContainer}>
+          <View className="items-center mb-[120px] mt-[50px]">
+            <View className="flex-row items-center gap-4">
               <Logo width={64} height={64} />
-              <Text style={styles.logoTitle}>Gaia</Text>
+              <Text className="text-[#404040] text-5xl font-bold">Gaia</Text>
             </View>
           </View>
 
           {/* Title */}
-          <Text style={styles.title}>Stwórz konto</Text>
+          <Text className="text-3xl font-bold text-slate-800 text-center mb-8">Stwórz konto</Text>
 
           {/* Email Input */}
-          <View style={styles.inputContainer}>
+          <View className="mb-4">
             <TextInput
               value={email}
               onChangeText={handleEmailChange}
@@ -159,13 +158,13 @@ export default function SignupScreen() {
               keyboardType="email-address"
               autoCapitalize="none"
               autoComplete="email"
-              style={styles.emailInput}
+              className="bg-gray-100 rounded-2xl h-16 px-4 text-xl text-gray-700"
             />
           </View>
 
           {/* Password Input */}
-          <View style={styles.inputContainer}>
-            <View style={styles.passwordContainer}>
+          <View className="mb-4">
+            <View className="bg-gray-100 rounded-2xl h-16 px-4 flex-row items-center">
               <TextInput
                 value={password}
                 onChangeText={handlePasswordChange}
@@ -173,11 +172,11 @@ export default function SignupScreen() {
                 placeholderTextColor="#6B7280"
                 secureTextEntry={!showPassword}
                 autoCapitalize="none"
-                style={styles.passwordInput}
+                className="flex-1 text-xl text-gray-700"
               />
               <TouchableOpacity 
                 onPress={() => setShowPassword(!showPassword)}
-                style={styles.toggleButton}
+                className="pl-2 p-1"
               >
                 <EyeIcon visible={showPassword} size={24} color="#858585" />
               </TouchableOpacity>
@@ -186,35 +185,34 @@ export default function SignupScreen() {
 
           {/* Error Message */}
           {error && (
-            <View style={styles.errorContainer}>
-              <Text style={styles.errorText}>{error}</Text>
+            <View className="bg-red-100 rounded-lg p-3 mb-4">
+              <Text className="text-red-600 text-sm text-center">{error}</Text>
             </View>
           )}
 
           {/* Forgot Password */}
-          <TouchableOpacity style={styles.forgotPassword}>
-            <Text style={styles.forgotPasswordText}>
+          <TouchableOpacity className="mb-6">
+            <Text className="text-blue-600 text-lg font-medium underline">
               Zapomniałaś hasła?
             </Text>
           </TouchableOpacity>
 
           {/* Password Requirements */}
-          <View style={styles.requirementsContainer}>
-            <Text style={styles.requirementsTitle}>
+          <View className="mb-8">
+            <Text className="text-gray-500 text-lg font-medium mb-4">
               Twoje hasło musi zawierać
             </Text>
-            <View style={styles.requirements}>
+            <View className="gap-3">
               {passwordChecks.map((requirement) => (
-                <View key={requirement.id} style={styles.requirement}>
-                  <View style={[
-                    styles.checkbox,
-                    requirement.met ? styles.checkboxMet : styles.checkboxUnmet
-                  ]}>
+                <View key={requirement.id} className="flex-row items-center">
+                  <View className={`w-5 h-5 rounded-md mr-3 items-center justify-center ${
+                    requirement.met ? 'bg-green-500' : 'bg-gray-300'
+                  }`}>
                     {requirement.met && (
-                      <Text style={styles.checkmark}>✓</Text>
+                      <Text className="text-white text-xs font-bold">✓</Text>
                     )}
                   </View>
-                  <Text style={styles.requirementText}>
+                  <Text className="text-gray-500 text-lg">
                     {requirement.text}
                   </Text>
                 </View>
@@ -226,24 +224,22 @@ export default function SignupScreen() {
           <TouchableOpacity
             onPress={handleContinue}
             disabled={!isFormValid || isLoading}
-            style={[
-              styles.continueButton,
-              (isFormValid && !isLoading) ? styles.continueButtonEnabled : styles.continueButtonDisabled
-            ]}
+            className={`h-16 rounded-[32px] items-center justify-center mb-6 ${
+              (isFormValid && !isLoading) ? 'bg-slate-800' : 'bg-gray-300'
+            }`}
           >
-            <Text style={[
-              styles.continueButtonText,
-              (isFormValid && !isLoading) ? styles.continueButtonTextEnabled : styles.continueButtonTextDisabled
-            ]}>
+            <Text className={`text-lg font-bold ${
+              (isFormValid && !isLoading) ? 'text-white' : 'text-gray-500'
+            }`}>
               {isLoading ? 'Rejestracja...' : 'Kontynuuj'}
             </Text>
           </TouchableOpacity>
 
           {/* Sign In Link */}
-          <View style={styles.signInContainer}>
-            <Text style={styles.signInText}>Masz już konto? </Text>
+          <View className="flex-row justify-center items-center">
+            <Text className="text-gray-500 text-lg">Masz już konto? </Text>
             <TouchableOpacity>
-              <Text style={styles.signInLink}>Zaloguj się</Text>
+              <Text className="text-blue-600 text-lg font-medium underline">Zaloguj się</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
@@ -252,168 +248,3 @@ export default function SignupScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: 'white',
-  },
-  keyboardView: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 24,
-    paddingTop: 10,
-    paddingBottom: 20,
-  },
-  header: {
-    alignItems: 'center',
-    marginBottom: 120, // Increased vertical gap between header and title
-    marginTop: 50, // More space from top to position logo properly
-  },
-  logoContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-  },
-  logoTitle: {
-    color: '#404040', // neutral-700
-    fontSize: 48,
-    fontWeight: 'bold',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#1e293b', // slate-800
-    textAlign: 'center',
-    marginBottom: 32,
-    marginTop: -30, // Adjust for taller background
-  },
-  inputContainer: {
-    marginBottom: 16,
-  },
-  emailInput: {
-    backgroundColor: '#F3F4F6', // gray-100
-    borderRadius: 16,
-    height: 64,
-    paddingHorizontal: 16,
-    fontSize: 20,
-    color: '#374151', // gray-700
-  },
-  passwordContainer: {
-    backgroundColor: '#F3F4F6', // gray-100
-    borderRadius: 16,
-    height: 64,
-    paddingHorizontal: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  passwordInput: {
-    flex: 1,
-    fontSize: 20,
-    color: '#374151', // gray-700
-  },
-  toggleButton: {
-    paddingLeft: 8,
-    padding: 4,
-  },
-  errorContainer: {
-    backgroundColor: '#FEE2E2', // red-100
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 16,
-  },
-  errorText: {
-    color: '#DC2626', // red-600
-    fontSize: 14,
-    textAlign: 'center',
-  },
-  forgotPassword: {
-    marginBottom: 24,
-  },
-  forgotPasswordText: {
-    color: '#2563EB', // blue-600
-    fontSize: 18,
-    fontWeight: '500',
-    textDecorationLine: 'underline',
-  },
-  requirementsContainer: {
-    marginBottom: 32,
-  },
-  requirementsTitle: {
-    color: '#6B7280', // gray-500
-    fontSize: 18,
-    fontWeight: '500',
-    marginBottom: 16,
-  },
-  requirements: {
-    gap: 12,
-  },
-  requirement: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: 6,
-    marginRight: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxMet: {
-    backgroundColor: '#10B981', // green-500
-  },
-  checkboxUnmet: {
-    backgroundColor: '#D1D5DB', // gray-300
-  },
-  checkmark: {
-    color: 'white',
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-  requirementText: {
-    color: '#6B7280', // gray-500
-    fontSize: 18,
-  },
-  continueButton: {
-    height: 64,
-    borderRadius: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 24,
-  },
-  continueButtonEnabled: {
-    backgroundColor: '#1e293b', // slate-800 (dark)
-  },
-  continueButtonDisabled: {
-    backgroundColor: '#D1D5DB', // gray-300
-  },
-  continueButtonText: {
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
-  continueButtonTextEnabled: {
-    color: 'white',
-  },
-  continueButtonTextDisabled: {
-    color: '#6B7280', // gray-500
-  },
-  signInContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  signInText: {
-    color: '#6B7280', // gray-500
-    fontSize: 18,
-  },
-  signInLink: {
-    color: '#2563EB', // blue-600
-    fontSize: 18,
-    fontWeight: '500',
-    textDecorationLine: 'underline',
-  },
-});

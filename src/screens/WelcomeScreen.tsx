@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, SafeAreaView, StyleSheet, Platform } from 'react-native';
+import { View, Text, SafeAreaView, Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -12,107 +12,39 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList, 'Welcome'>;
 export default function WelcomeScreen() {
   const navigation = useNavigation<NavigationProp>();
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView className="flex-1 bg-white">
       <StatusBar style="dark" />
       <BackgroundShape />
-      <View style={styles.content}>
+      <View className="flex-1 px-6 py-5">
         {/* Header with Logo */}
-        <View style={styles.header}>
-          <View style={styles.logoContainer}>
+        <View className="items-center mb-[120px] mt-[50px]">
+          <View className="flex-row items-center gap-4">
             <Logo width={64} height={64} />
-            <Text style={styles.logoTitle}>Gaia</Text>
+            <Text className="text-[#404040] text-5xl font-bold" style={{ fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto' }}>Gaia</Text>
           </View>
         </View>
 
         {/* Welcome Message */}
-        <View style={styles.welcomeContainer}>
-          <Text style={styles.title}>
+        <View className="items-center mb-15">
+          <Text className="text-4xl font-bold text-slate-800 mb-4 text-center" style={{ fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto' }}>
             Witaj! 👋🏼
           </Text>
-          <Text style={styles.subtitle}>
+          <Text className="text-xl text-gray-500 text-center mb-3" style={{ fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto' }}>
             Twoje konto zostało pomyślnie utworzone.
           </Text>
-          <Text style={styles.description}>
+          <Text className="text-base text-gray-400 text-center leading-6" style={{ fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto' }}>
             Możesz teraz korzystać ze wszystkich funkcji aplikacji Gaia.
           </Text>
         </View>
 
         {/* Success Icon/Animation could go here */}
-        <View style={styles.successIcon}>
-          <Text style={styles.checkmark}>✓</Text>
+        <View className="items-center justify-center mt-10">
+          <View className="w-24 h-24 bg-green-100 rounded-full items-center justify-center">
+            <Text className="text-6xl text-green-500 font-bold">✓</Text>
+          </View>
         </View>
       </View>
     </SafeAreaView>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: 'white',
-  },
-  content: {
-    flex: 1,
-    paddingHorizontal: 24,
-    paddingVertical: 20,
-  },
-  header: {
-    alignItems: 'center',
-    marginBottom: 120, // Increased gap between header and welcome message
-    marginTop: 50, // More space from top to position logo properly
-  },
-  logoContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-  },
-  logoTitle: {
-    color: '#404040', // neutral-700
-    fontSize: 48,
-    fontWeight: 'bold',
-    fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
-  },
-  welcomeContainer: {
-    alignItems: 'center',
-    marginBottom: 60,
-  },
-  title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: '#1e293b', // slate-800
-    marginBottom: 16,
-    textAlign: 'center',
-    fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
-  },
-  subtitle: {
-    fontSize: 20,
-    color: '#6b7280', // gray-500
-    textAlign: 'center',
-    marginBottom: 12,
-    fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
-  },
-  description: {
-    fontSize: 16,
-    color: '#9ca3af', // gray-400
-    textAlign: 'center',
-    lineHeight: 24,
-    fontFamily: Platform.OS === 'ios' ? 'System' : 'Roboto',
-  },
-  successIcon: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 40,
-  },
-  checkmark: {
-    fontSize: 60,
-    color: '#10B981', // green-500
-    backgroundColor: '#D1FAE5', // green-100
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    lineHeight: 100,
-    fontWeight: 'bold',
-  },
-});
