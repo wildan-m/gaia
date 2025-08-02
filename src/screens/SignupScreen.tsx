@@ -17,6 +17,7 @@ import type { RootStackParamList } from '../../App';
 import Logo from '../components/Logo';
 import BackgroundShape from '../components/BackgroundShape';
 import EyeIcon from '../components/EyeIcon';
+import { supabase } from '../lib/supabase';
 
 interface PasswordRequirement {
   id: string;
@@ -40,6 +41,8 @@ export default function SignupScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [isEmailValid, setIsEmailValid] = useState(false);
   const [isPasswordValid, setIsPasswordValid] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,20 +59,54 @@ export default function SignupScreen() {
   const handleEmailChange = (text: string) => {
     setEmail(text);
     setIsEmailValid(validateEmail(text));
+    setError(null); // Clear error when user types
   };
 
   const handlePasswordChange = (text: string) => {
     setPassword(text);
     const requirements = checkPasswordRequirements(text);
     setIsPasswordValid(requirements.every(req => req.met));
+    setError(null); // Clear error when user types
   };
 
   const isFormValid = isEmailValid && isPasswordValid;
   const passwordChecks = checkPasswordRequirements(password);
 
-  const handleContinue = () => {
-    if (isFormValid) {
-      navigation.navigate('Welcome');
+  const handleContinue = async () => {
+    if (!isFormValid || isLoading) return;
+
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: email.trim(),
+        password: password,
+      });
+
+      if (signUpError) {
+        // Handle specific Supabase errors
+        if (signUpError.message.includes('User already registered')) {
+          setError('Ten adres email jest już zarejestrowany');
+        } else if (signUpError.message.includes('Password should be')) {
+          setError('Hasło nie spełnia wymagań bezpieczeństwa');
+        } else if (signUpError.message.includes('Invalid email')) {
+          setError('Nieprawidłowy format adresu email');
+        } else {
+          setError('Wystąpił błąd podczas rejestracji. Spróbuj ponownie.');
+        }
+        return;
+      }
+
+      if (data.user) {
+        // Success - navigate to welcome screen
+        navigation.navigate('Welcome');
+      }
+    } catch (err) {
+      console.error('Signup error:', err);
+      setError('Wystąpił nieoczekiwany błąd. Sprawdź połączenie internetowe.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -128,6 +165,13 @@ export default function SignupScreen() {
             </View>
           </View>
 
+          {/* Error Message */}
+          {error && (
+            <View style={styles.errorContainer}>
+              <Text style={styles.errorText}>{error}</Text>
+            </View>
+          )}
+
           {/* Forgot Password */}
           <TouchableOpacity style={styles.forgotPassword}>
             <Text style={styles.forgotPasswordText}>
@@ -162,17 +206,17 @@ export default function SignupScreen() {
           {/* Continue Button */}
           <TouchableOpacity
             onPress={handleContinue}
-            disabled={!isFormValid}
+            disabled={!isFormValid || isLoading}
             style={[
               styles.continueButton,
-              isFormValid ? styles.continueButtonEnabled : styles.continueButtonDisabled
+              (isFormValid && !isLoading) ? styles.continueButtonEnabled : styles.continueButtonDisabled
             ]}
           >
             <Text style={[
               styles.continueButtonText,
-              isFormValid ? styles.continueButtonTextEnabled : styles.continueButtonTextDisabled
+              (isFormValid && !isLoading) ? styles.continueButtonTextEnabled : styles.continueButtonTextDisabled
             ]}>
-              Kontynuuj
+              {isLoading ? 'Rejestracja...' : 'Kontynuuj'}
             </Text>
           </TouchableOpacity>
 
@@ -253,6 +297,17 @@ const styles = StyleSheet.create({
   toggleButton: {
     paddingLeft: 8,
     padding: 4,
+  },
+  errorContainer: {
+    backgroundColor: '#FEE2E2', // red-100
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 16,
+  },
+  errorText: {
+    color: '#DC2626', // red-600
+    fontSize: 14,
+    textAlign: 'center',
   },
   forgotPassword: {
     marginBottom: 24,
