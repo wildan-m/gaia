@@ -18,10 +18,25 @@ export default function App() {
         initialRouteName="Signup"
         screenOptions={{
           headerShown: false,
+          animation: 'slide_from_right',
+          animationDuration: 300,
         }}
       >
-        <Stack.Screen name="Signup" component={SignupScreen} />
-        <Stack.Screen name="Welcome" component={WelcomeScreen} />
+        <Stack.Screen 
+          name="Signup" 
+          component={SignupScreen}
+          options={{
+            title: 'Signup',
+          }}
+        />
+        <Stack.Screen 
+          name="Welcome" 
+          component={WelcomeScreen}
+          options={{
+            title: 'Welcome',
+            gestureEnabled: false, // Prevent going back to signup after successful registration
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
