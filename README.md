@@ -1,6 +1,6 @@
 # Gaia - User Signup App
 
-A React Native + Expo application with TypeScript for user authentication, featuring a polished signup flow with Supabase integration.
+A React Native + Expo application with TypeScript for user authentication, featuring a polished signup flow with Supabase integration and NativeWind v4 for styling.
 
 ## Quick Start
 
@@ -8,8 +8,8 @@ A React Native + Expo application with TypeScript for user authentication, featu
 # Install dependencies
 npm install
 
-# Start the development server
-expo start
+# Start the development server (with cache clear for NativeWind)
+npx expo start --clear
 ```
 
 Use the Expo Go app on your device or run in simulator/emulator.
@@ -37,7 +37,7 @@ Replace with your actual Supabase project credentials:
 
 **Authentication**: Supabase Auth integration with comprehensive error handling for duplicate emails, weak passwords, and network issues.
 
-**Styling**: React Native StyleSheet with platform-specific font handling. Clean, maintainable styles matching the design mockups.
+**Styling**: NativeWind v4 (Tailwind CSS for React Native) with platform-specific font handling. Clean, utility-first styling approach with responsive design.
 
 ## Features
 
@@ -54,8 +54,10 @@ Replace with your actual Supabase project credentials:
 
 - **Framework**: React Native + Expo SDK 53
 - **Language**: TypeScript
+- **Styling**: NativeWind v4 + Tailwind CSS
 - **Authentication**: Supabase Auth
 - **Navigation**: React Navigation v7
+- **Animation**: React Native Reanimated
 - **Icons**: Custom SVG components
 - **Platform**: iOS & Android
 
@@ -72,18 +74,16 @@ src/
 │   └── WelcomeScreen.tsx   # Post-signup success screen
 └── lib/
     └── supabase.ts     # Supabase client configuration
+├── global.css          # Tailwind CSS directives
+├── tailwind.config.js  # Tailwind configuration
+├── metro.config.js     # Metro bundler with NativeWind
+└── babel.config.js     # Babel with NativeWind preset
 ```
 
 ## Development Notes
 
+- **NativeWind Setup**: Configured with proper babel presets and metro bundler
+- **Cache Management**: Use `npx expo start --clear` when experiencing styling issues
 - **Error Handling**: Comprehensive coverage for common authentication scenarios
-- **TypeScript**: Full type safety throughout the application
-- **Git History**: Clean, incremental commits documenting progress
-
-## Next Steps
-
-- Add email verification flow
-- Implement password reset functionality
-- Add social authentication options
-- Enhanced form validation with libraries like Zod
-- State management with Zustand for larger app scope
+- **TypeScript**: Full type safety throughout the application with NativeWind types
+- **Responsive Design**: Utility-first CSS approach with Tailwind classes
