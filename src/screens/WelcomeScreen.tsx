@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    marginBottom: 60,
-    marginTop: 20,
+    marginBottom: 120, // Increased gap between header and welcome message
+    marginTop: 50, // More space from top to position logo properly
   },
   logoContainer: {
     flexDirection: 'row',

@@ -86,20 +86,39 @@ export default function SignupScreen() {
 
       if (signUpError) {
         // Handle specific Supabase errors
-        if (signUpError.message.includes('User already registered')) {
+        console.log('Supabase error:', signUpError.message); // Debug log
+        
+        if (signUpError.message.includes('User already registered') || 
+            signUpError.message.includes('already been registered') ||
+            signUpError.message.includes('email address is already') ||
+            signUpError.code === 'user_already_exists') {
           setError('Ten adres email jest już zarejestrowany');
-        } else if (signUpError.message.includes('Password should be')) {
+        } else if (signUpError.message.includes('Password should be') ||
+                   signUpError.message.includes('password') ||
+                   signUpError.message.includes('weak password') ||
+                   signUpError.code === 'weak_password') {
           setError('Hasło nie spełnia wymagań bezpieczeństwa');
-        } else if (signUpError.message.includes('Invalid email')) {
+        } else if (signUpError.message.includes('Invalid email') ||
+                   signUpError.message.includes('invalid_email') ||
+                   signUpError.code === 'invalid_email') {
           setError('Nieprawidłowy format adresu email');
         } else {
-          setError('Wystąpił błąd podczas rejestracji. Spróbuj ponownie.');
+          setError(`Wystąpił błąd podczas rejestracji: ${signUpError.message}`);
         }
         return;
       }
 
       if (data.user) {
-        // Success - navigate to welcome screen
+        // Check if this is a new user registration or existing user login
+        // Note: Some Supabase configurations may auto-login existing users
+        // instead of throwing duplicate email errors
+        if (data.user.email_confirmed_at || data.user.last_sign_in_at) {
+          // This might be an existing user - in a production app, 
+          // you might want to redirect to login instead
+          console.log('User may already exist:', data.user.email);
+        }
+        
+        // Success - navigate to welcome screen regardless
         navigation.navigate('Welcome');
       }
     } catch (err) {
