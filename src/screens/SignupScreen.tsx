@@ -16,6 +16,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../App';
 import Logo from '../components/Logo';
 import BackgroundShape from '../components/BackgroundShape';
+import EyeIcon from '../components/EyeIcon';
 
 interface PasswordRequirement {
   id: string;
@@ -122,9 +123,7 @@ export default function SignupScreen() {
                 onPress={() => setShowPassword(!showPassword)}
                 style={styles.toggleButton}
               >
-                <Text style={styles.toggleText}>
-                  {showPassword ? '🙈' : '👁️'}
-                </Text>
+                <EyeIcon visible={showPassword} size={24} color="#858585" />
               </TouchableOpacity>
             </View>
           </View>
@@ -253,9 +252,7 @@ const styles = StyleSheet.create({
   },
   toggleButton: {
     paddingLeft: 8,
-  },
-  toggleText: {
-    fontSize: 16,
+    padding: 4,
   },
   forgotPassword: {
     marginBottom: 24,
